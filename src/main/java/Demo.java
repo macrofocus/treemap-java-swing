@@ -19,8 +19,12 @@ import java.util.Arrays;
 
 public class Demo {
     public static void main(String[] args) throws IOException {
-//        TreeMap.setLicenseKey("My Company", "ABC12-ABC12-ABC12-ABC12-ABC12-ABC12");
+        // tag::licence[]
+        // The licence of the library (an app key from the App keys section of the account on treemap.com); without one, the views are marked
+        // com.macrofocus.licensing.MacrofocusLicensing.INSTANCE.register("MFL1.eyJ...");
+        // end::licence[]
 
+        // tag::model[]
         InputStream inputStream = Demo.class.getResourceAsStream("Forbes Global 2000 - 2021.json");
         DataFrame<Integer,String,Object> dataFrame = JsonDataFrame.fromInputStream(inputStream);
         AbstractTreeMap<Integer,String> treeMap = new DefaultTreeMap<>(dataFrame);
@@ -54,7 +58,9 @@ public class Demo {
         companySettings.setLabelingResizeTextToFitShape(true);
         companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER);
         companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER);
+        // end::model[]
 
+        // tag::component[]
         JPanel configuration = createConfiguration(model, settings);
 
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, true, configuration, treeMap.getComponent().getNativeComponent());
@@ -70,6 +76,7 @@ public class Demo {
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+        // end::component[]
     }
 
     @NotNull
@@ -86,6 +93,7 @@ public class Demo {
         return configuration;
     }
 
+    // tag::groupby[]
     @NotNull
     private static HierarchicalComboBox<String> createGroupBy(Orientation orientation, TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         final HierarchicalComboBox<String> groupBy = new HierarchicalComboBox<String>(orientation, settings.getGroupByColumnsSelection(), model.getGroupByColumns()) {
@@ -98,6 +106,7 @@ public class Demo {
         groupBy.setAlignmentX(0);
         return groupBy;
     }
+    // end::groupby[]
 
     /**
      * A component under a title. The border is set on a panel around the component rather than on the component: the
@@ -116,6 +125,7 @@ public class Demo {
         return panel;
     }
 
+    // tag::size[]
     private static JComponent createSizeComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         final JComboBox<String> sizeComboBox = new JComboBox<String>(new SingleSelectionComboBoxModel<String>(settings.getSizeColumnSelection(), model.getSizeColumns())) {
             @Override
@@ -125,6 +135,7 @@ public class Demo {
         };
         return titled("Size", sizeComboBox);
     }
+    // end::size[]
 
     private static JComponent createColorComboBox(TreeMapModel<AbstractTreeMapNode<Integer, String>, Integer, String> model, TreeMapSettings<String> settings) {
         final JComboBox<String> sizeComboBox = new JComboBox<String>(new SingleSelectionComboBoxModel<String>(settings.getColorColumnSelection(), model.getColorColumns())) {
