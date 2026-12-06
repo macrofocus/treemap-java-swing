@@ -12,6 +12,7 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
+// tag::repositories[]
 repositories {
     maven { url = uri("https://maven.macrofocus.com/releases") }
     mavenCentral()
@@ -20,12 +21,15 @@ repositories {
 
     google()
 }
+// end::repositories[]
 
-// Picks the swing variants of the multiplatform modules (see "Multiple Targets Plan.md")
+// tag::attribute[]
+// Picks the swing variants of the libraries of Macrofocus, which also have those of Compose, Android and the browser
 val frameworkAttribute = Attribute.of("mkui", String::class.java)
 configurations.all {
     attributes.attribute(frameworkAttribute, "swing")
 }
+// end::attribute[]
 
 dependencies {
     val localDependencies = project.findProperty("localDependencies") as String?
@@ -35,11 +39,13 @@ dependencies {
         implementation(project(":mkui"))
         implementation(project(":treemap"))
     } else {
+        // tag::dependencies[]
         val macrofocusVersion = project.property("macrofocusVersion") as String
         implementation("org.macrofocus:macrofocus-common:$macrofocusVersion")
         implementation("org.molap:molap:$macrofocusVersion")
         implementation("org.mkui:mkui-swing:$macrofocusVersion")
         implementation("com.treemap:treemap-swing:$macrofocusVersion")
+        // end::dependencies[]
     }
 }
 

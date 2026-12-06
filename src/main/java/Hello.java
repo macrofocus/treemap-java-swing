@@ -9,6 +9,7 @@ import javax.swing.table.TableModel;
 
 public class Hello {
     public static void main(String[] args) {
+        // tag::tablemodel[]
         // Defining the data, column names and types
         Object[][] data = new Object[][]{
                 {"Hello", 12, 3.0},
@@ -26,7 +27,9 @@ public class Hello {
                 return columnTypes[columnIndex];
             }
         };
+        // end::tablemodel[]
 
+        // tag::create[]
         // Creating the TreeMap
         AbstractTreeMap<Integer,String> treeMap = new DefaultTreeMap<>(new TableModelDataFrame(tableModel));
 
@@ -36,7 +39,9 @@ public class Hello {
         treeMap.setColor(2);
         treeMap.setBackgroundByName("Name");
         treeMap.setLabels();
+        // end::create[]
 
+        // tag::frame[]
         // Creating a frame to display
         final JFrame frame = new JFrame("Hello from the TreeMap World!");
         frame.setSize(600, 600);
@@ -44,5 +49,6 @@ public class Hello {
         frame.getContentPane().add(treeMap.getComponent().getNativeComponent());
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+        // end::frame[]
     }
 }
