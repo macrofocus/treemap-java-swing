@@ -148,7 +148,7 @@ public class Demo {
     }
 
     private static JComponent createAlgorithmComboBox(TreeMapColumnSettings settings) {
-        final JComboBox<Algorithm> algorithmComboBox = new JComboBox<Algorithm>(new SingleSelectionComboBoxModel<>(settings.getAlgorithmProperty(), AlgorithmFactory.getInstance().getAlgorithms())) {
+        final JComboBox<Algorithm> algorithmComboBox = new JComboBox<Algorithm>(new SingleSelectionComboBoxModel<>(settings.getAlgorithmProperty(), AlgorithmFactory.getInstance().getEntries())) {
             @Override
             public Dimension getMaximumSize() {
                 return super.getPreferredSize();
@@ -158,7 +158,7 @@ public class Demo {
     }
 
     private static JComponent createRenderingComboBox(TreeMapSettings<String> settings) {
-        final JComboBox<Rendering> renderingComboBox = new JComboBox<Rendering>(new SingleSelectionComboBoxModel<>(settings.getRenderingSelection(), RenderingFactory.getInstance().getRenderings())) {
+        final JComboBox<Rendering> renderingComboBox = new JComboBox<Rendering>(new SingleSelectionComboBoxModel<>(settings.getRenderingSelection(), RenderingFactory.getInstance().getEntries())) {
             @Override
             public Dimension getMaximumSize() {
                 return super.getPreferredSize();
