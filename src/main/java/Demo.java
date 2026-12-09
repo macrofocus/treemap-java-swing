@@ -1,4 +1,10 @@
 import com.treemap.*;
+import com.treemap.algorithm.Algorithm;
+import com.treemap.algorithm.AlgorithmFactory;
+import com.treemap.rendering.Rendering;
+import com.treemap.rendering.RenderingFactory;
+import com.treemap.settings.TreeMapColumnSettings;
+import com.treemap.settings.TreeMapSettings;
 import org.jetbrains.annotations.NotNull;
 import org.mkui.colormap.MutableColorMap;
 import org.mkui.font.crossplatform.CPFont;

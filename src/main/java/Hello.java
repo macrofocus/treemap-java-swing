@@ -1,5 +1,5 @@
 import com.treemap.AbstractTreeMap;
-import com.treemap.AlgorithmFactory;
+import com.treemap.algorithm.AlgorithmFactory;
 import com.treemap.DefaultTreeMap;
 import org.molap.swing.TableModelDataFrame;
 
