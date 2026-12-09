@@ -35,9 +35,9 @@ public class Hello {
 
         // Tuning the appearance of the TreeMap
         treeMap.setAlgorithm(AlgorithmFactory.SQUARIFIED);
-        treeMap.setSizeByName("Value");
-        treeMap.setColor(2);
-        treeMap.setBackgroundByName("Name");
+        treeMap.setSizeColumnByName("Value");
+        treeMap.setColorColumn(2);
+        treeMap.setBackgroundColumnByName("Name");
         treeMap.setLabels();
         // end::create[]
 
