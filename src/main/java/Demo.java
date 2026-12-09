@@ -33,7 +33,7 @@ public class Demo {
         TreeMapSettings<String> settings = model.getSettings();
 
         // General
-        settings.setRendering(RenderingFactory.getFLAT());
+        settings.setRendering(RenderingFactory.FLAT);
 
         // Group by
         settings.setGroupByColumns(Arrays.asList("Sector", "Industry"));
@@ -148,7 +148,7 @@ public class Demo {
     }
 
     private static JComponent createAlgorithmComboBox(TreeMapColumnSettings settings) {
-        final JComboBox<Algorithm> algorithmComboBox = new JComboBox<Algorithm>(new SingleSelectionComboBoxModel<>(settings.getAlgorithmProperty(), AlgorithmFactory.Companion.getInstance().getAlgorithms())) {
+        final JComboBox<Algorithm> algorithmComboBox = new JComboBox<Algorithm>(new SingleSelectionComboBoxModel<>(settings.getAlgorithmProperty(), AlgorithmFactory.getInstance().getAlgorithms())) {
             @Override
             public Dimension getMaximumSize() {
                 return super.getPreferredSize();

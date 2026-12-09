@@ -34,7 +34,7 @@ public class Hello {
         AbstractTreeMap<Integer,String> treeMap = new DefaultTreeMap<>(new TableModelDataFrame(tableModel));
 
         // Tuning the appearance of the TreeMap
-        treeMap.setAlgorithm(AlgorithmFactory.Companion.getSQUARIFIED());
+        treeMap.setAlgorithm(AlgorithmFactory.SQUARIFIED);
         treeMap.setSizeByName("Value");
         treeMap.setColor(2);
         treeMap.setBackgroundByName("Name");
