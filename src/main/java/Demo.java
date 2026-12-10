@@ -8,7 +8,8 @@ import com.treemap.settings.TreeMapSettings;
 import org.jetbrains.annotations.NotNull;
 import org.mkui.colormap.MutableColorMap;
 import org.mkui.font.crossplatform.CPFont;
-import org.mkui.labeling.EnhancedLabel;
+import com.treemap.HorizontalAlignment;
+import com.treemap.VerticalAlignment;
 import org.mkui.palette.FixedPalette;
 import org.mkui.palette.PaletteFactory;
 import org.mkui.swing.HierarchicalComboBox;
@@ -62,8 +63,8 @@ public class Demo {
         companySettings.setLabelingFont(new CPFont(new Font("Helvetica", Font.PLAIN, 9)).getNativeFont()); // 9 points is the minimum size that will be displayed
         companySettings.setLabelingMinimumCharactersToDisplay(5);
         companySettings.setLabelingResizeTextToFitShape(true);
-        companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER);
-        companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER);
+        companySettings.setLabelingVerticalAlignment(VerticalAlignment.Center);
+        companySettings.setLabelingHorizontalAlignment(HorizontalAlignment.Center);
         // end::model[]
 
         // tag::component[]
